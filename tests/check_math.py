@@ -190,6 +190,23 @@ def close(actual, expected, tolerance=3e-10):
 
 def main():
     expressions, expected = [], []
+    # The spectrum is the Fourier transform of the stationary covariance.
+    expressions += [
+        "a.hsgp_basis_1d([-2.0,0.0,1.0],2.0,2).basis[2,1]",
+        "a.hsgp_basis_1d([-2.0,0.0,1.0],2.0,2).basis[3,2]",
+    ]
+    expected += [1 / math.sqrt(2), -1 / math.sqrt(2)]
+    for mode in [1, 2]:
+        omega = mode * math.pi / 4
+        integral = 2 * simpson(
+            lambda h: covariance("matern32", h, 1.3, 0.8) * math.cos(omega * h),
+            0, 24,
+        )
+        expressions.append(
+            "a.matern32_spectral_scale(a.hsgp_basis_1d([0.0],2.0,2).omega,"
+            f"1.3,0.8)[{mode}]"
+        )
+        expected.append(math.sqrt(integral))
     for name in ["squared_exponential", "matern32", "matern52", "periodic"]:
         for distance in [0, 1e-8, 0.7, 4.0]:
             args = f"{distance},1.3,0.8" + (",2.5" if name == "periodic" else "")

@@ -1,0 +1,16 @@
+flatppl_compat = "0.1"
+
+_sine_basis(x, boundary, omega) = record(
+    basis = sin.(addaxes(x .+ boundary, 0, 1) .* addaxes(omega, 1, 0)) ./ sqrt(boundary),
+    omega = omega)
+
+% Dirichlet Laplacian eigenfunctions and angular frequencies on [-boundary, boundary].
+hsgp_basis_1d(x, boundary, modes) =
+    _sine_basis(x, boundary, (pi / (2 * boundary)) .* linspace(1, modes, modes))
+
+_matern32_spectral_scale(omega, amplitude, kappa) =
+    (2 * amplitude * kappa^1.5) ./ (kappa^2 .+ omega.^2)
+
+% Square root of the one-dimensional Matérn 3/2 spectral density.
+matern32_spectral_scale(omega, amplitude, length_scale) =
+    _matern32_spectral_scale(omega, amplitude, sqrt(3.0) / length_scale)

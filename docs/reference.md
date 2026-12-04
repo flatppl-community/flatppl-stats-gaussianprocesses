@@ -10,6 +10,8 @@ chooses no prior, mean function, observation noise or numerical jitter.
 | [`pairwise_distance`](#pairwise_distance) | Distances between scalar coordinates |
 | [`squared_exponential`](#squared_exponential) | Squared-exponential covariance |
 | [`matern32`](#matern32) | Matern 3/2 covariance |
+| [`hsgp_basis_1d`](#hsgp_basis_1d) | One-dimensional Hilbert-space basis and frequencies |
+| [`matern32_spectral_scale`](#matern32_spectral_scale) | Matérn 3/2 standard deviations for spectral coefficients |
 | [`matern52`](#matern52) | Matern 5/2 covariance |
 | [`periodic`](#periodic) | One-dimensional periodic covariance |
 | [`observation_covariance`](#observation_covariance) | Add observation variance and explicit jitter |
@@ -55,6 +57,23 @@ This is also called the exponentiated-quadratic covariance.
 `matern32(distance, amplitude, length_scale)` uses $r=\sqrt{3}d/\ell$:
 
 $$k(d)=a^2(1+r)e^{-r}.$$
+
+### `hsgp_basis_1d`
+
+`hsgp_basis_1d(x, boundary, modes)` evaluates the first `modes` Dirichlet
+Laplacian eigenfunctions on the interval $[-L,L]$, with $L=$ `boundary` positive.
+For a vector `x` of $n$ coordinates, the returned record contains the
+$n\times m$ matrix `basis` and the $m$ angular frequencies `omega`.
+Mode $j$ has frequency $\omega_j=j\pi/(2L)$ and basis function
+$\sin(\omega_j(x+L))/\sqrt{L}$, for $j=1,\ldots,m$.
+
+### `matern32_spectral_scale`
+
+`matern32_spectral_scale(omega, amplitude, length_scale)` gives the square
+root of the one-dimensional Matérn 3/2 spectral density at each angular
+frequency. For independent standard-normal coefficients `z`, the finite
+process draw is `basis * (matern32_spectral_scale(omega, amplitude, length_scale) .* z)`.
+The coordinates, boundary and length scale use the same units.
 
 ### `matern52`
 
