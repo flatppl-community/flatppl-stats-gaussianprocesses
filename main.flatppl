@@ -7,9 +7,12 @@ prediction. Observation standard deviations and numerical jitter are explicit.
 flatppl_compat = "0.1"
 covariances = load_module("src/covariances.flatppl")
 regression = load_module("src/regression.flatppl")
+hilbert = load_module("src/hilbert.flatppl")
 pairwise_distance = covariances.pairwise_distance
 squared_exponential = covariances.squared_exponential
 matern32 = covariances.matern32
+hsgp_basis_1d = hilbert.hsgp_basis_1d
+matern32_spectral_scale = hilbert.matern32_spectral_scale
 matern52 = covariances.matern52
 periodic = covariances.periodic
 observation_covariance = regression.observation_covariance
